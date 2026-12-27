@@ -26,12 +26,15 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
-
+      
     - name: Install Build-Tools 33 (includes aidl)
       run: |
-        sdkmanager "build-tools;33.0.2" "platforms;android-33"
+        yes | sdkmanager --licenses || true
+        yes | sdkmanager "build-tools;33.0.2" "platforms;android-33"
         echo "$ANDROID_HOME/build-tools/33.0.2" >> $GITHUB_PATH
 
+
+    
     - name: Install system dependencies
       run: |
         sudo apt-get update
