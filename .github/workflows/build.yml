@@ -24,17 +24,13 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-      
-    - name: Install Build-Tools 33 (includes aidl)
+    - name: Install Android Build-Tools 33 (includes aidl)
       run: |
-        yes | sdkmanager --licenses || true
-        yes | sdkmanager "build-tools;33.0.2" "platforms;android-33"
-        echo "$ANDROID_HOME/build-tools/33.0.2" >> $GITHUB_PATH
+        SDKMANAGER=$(find /usr/local/lib/android/sdk -name "sdkmanager" | head -n 1)
+        yes | $SDKMANAGER --licenses || true
+        yes | $SDKMANAGER "build-tools;33.0.2" "platforms;android-33"
+        echo "/usr/local/lib/android/sdk/build-tools/33.0.2" >> $GITHUB_PATH
 
-
-    
     - name: Install system dependencies
       run: |
         sudo apt-get update
